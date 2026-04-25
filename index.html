@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מתווה הקורס: טכנולוגיות עכשוויות</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@200;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Assistant', sans-serif;
+            background-color: #ffffff;
+            color: #1e293b;
+            scroll-behavior: smooth;
+        }
+        .section-divider {
+            height: 1px;
+            background-color: #f1f5f9;
+            margin: 4rem 0;
+        }
+        .lesson-node {
+            position: relative;
+            padding-right: 2.5rem;
+            border-right: 2px solid #e2e8f0;
+        }
+        .lesson-node::before {
+            content: '';
+            position: absolute;
+            right: -7px;
+            top: 0;
+            width: 12px;
+            height: 12px;
+            background-color: #cbd5e1;
+            border-radius: 50%;
+        }
+        .lesson-node.active::before {
+            background-color: #4f46e5;
+            box-shadow: 0 0 0 4px #e0e7ff;
+        }
+        .time-slot {
+            flex: 1;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            font-size: 0.875rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 80px;
+        }
+        
+        /* Journey Roadmap Animations */
+        .journey-station {
+            position: relative;
+            flex: 1;
+            text-align: center;
+            padding: 2rem 1rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .journey-station:nth-child(1) { animation-delay: 0.2s; }
+        .journey-station:nth-child(2) { animation-delay: 0.4s; }
+        .journey-station:nth-child(3) { animation-delay: 0.6s; }
+        .journey-station:nth-child(4) { animation-delay: 0.8s; }
+        .journey-station:nth-child(5) { animation-delay: 1.0s; }
+
+        .station-icon {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+
+        .journey-station:hover .station-icon {
+            transform: scale(1.2) translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        .pulse-soft {
+            animation: softPulse 2s infinite;
+        }
+
+        @keyframes softPulse {
+            0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(245, 158, 11, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+        }
+
+        .hover-card:hover {
+            transform: translateY(-5px);
+            border-color: #cbd5e1;
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+        }
+    </style>
+</head>
+<body class="selection:bg-indigo-50 pb-24 text-right">
+
+    <!-- Header Navigation -->
+    <nav class="sticky top-0 bg-white/95 backdrop-blur-md border-b border-slate-100 z-50">
+        <div class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
+            <span class="font-bold text-slate-900 tracking-tight text-lg underline decoration-indigo-500 decoration-2 italic">טכנולוגיות עכשוויות</span>
+            <div class="flex gap-4">
+                <span class="text-[10px] font-bold bg-indigo-50 px-3 py-1 rounded-full text-indigo-600 uppercase italic">מתווה אופרטיבי 2024</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-5xl mx-auto px-6 py-12 md:py-16">
+        
+        <header class="mb-16 text-right">
+            <h1 class="text-4xl md:text-5xl font-black text-slate-900 mb-6 leading-tight">מבנה המטלות ושילובן בסילבוס</h1>
+            <p class="text-xl text-slate-600 leading-relaxed max-w-3xl">
+                מתווה זה מציג את הדינמיקה הייחודית של הקורס, המבוססת על איזון מדויק בין הקניית תוכן אקדמי לבין התנסות מעשית והצגות סטודנטים.
+            </p>
+            
+            <!-- Balance Indicator -->
+            <div class="mt-10 bg-indigo-50 p-6 rounded-3xl border border-indigo-100 flex flex-col md:flex-row items-center gap-8 shadow-sm">
+                <div class="flex-1 text-center md:text-right">
+                    <h3 class="font-bold text-indigo-900 mb-2 italic">איזון פדגוגי ודינמיקה</h3>
+                    <p class="text-sm text-indigo-800 italic leading-relaxed">
+                        הקורס מבוסס על שילוב הרמוני: בכל שיעור מתקיימת <strong>הקניית תוכן עיוני</strong> ע"י המרצה לצד <strong>פעילות הצגה ומשוב</strong> אקטיבית של הסטודנטים. מבנה זה מייצר מעבר מהיר מתאוריה ליישום.
+                    </p>
+                </div>
+                <div class="flex gap-2 h-12 w-full md:w-64">
+                    <div class="bg-indigo-600 w-1/2 rounded-r-xl flex items-center justify-center text-white text-[10px] font-bold shadow-inner">50% הצגות</div>
+                    <div class="bg-indigo-400 w-1/2 rounded-l-xl flex items-center justify-center text-white text-[10px] font-bold shadow-inner">50% תוכן</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Syllabus Phase 1: Task A Part 1 -->
+        <section class="space-y-10">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 bg-indigo-600 text-white rounded-2xl flex items-center justify-center font-black shadow-lg shadow-indigo-100">1</div>
+                <h2 class="text-2xl font-bold text-slate-900">מטלה א' - שלב א': זהות ובריף (שיעורים 1-5)</h2>
+            </div>
+
+            <div class="space-y-8 mr-6 text-right">
+                <div class="lesson-node">
+                    <h3 class="font-bold text-slate-800 italic">שיעור 1: מבוא, דרישות ותיאום ציפיות</h3>
+                </div>
+                <div class="lesson-node">
+                    <h3 class="font-bold text-slate-800 italic">שיעור 2: חלוקה ל-12 צוותים (שלשות) והתארגנות עסקית</h3>
+                </div>
+                <div class="lesson-node">
+                    <h3 class="font-bold text-slate-800 italic">שיעור 3: בחירת בריפים ושיבוץ (2 חברות לכל בריף)</h3>
+                </div>
+
+                <div class="lesson-node active text-right">
+                    <div class="flex justify-between items-start mb-6">
+                        <h3 class="font-bold text-indigo-700 underline decoration-indigo-200 decoration-4 italic">שיעורים 4-5: סבב ה-Identity (פיץ' קצר)</h3>
+                        <span class="text-[10px] font-black text-indigo-600 border border-indigo-200 bg-indigo-50 px-3 py-1 rounded-full uppercase italic">3 דקות לצוות</span>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4 hover-card transition-all">
+                            <h4 class="font-bold text-indigo-800 border-b pb-2 italic text-right">מבנה השיעור המשולב:</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed italic text-right">חלוקת קצב השיעור לשילוב הצגות ותוכן:</p>
+                            <ul class="text-[11px] text-slate-500 space-y-2 mr-4 list-disc italic leading-relaxed text-right">
+                                <li><strong>פתיחת שיעור:</strong> 3 צוותים ראשונים מציגים.</li>
+                                <li><strong>אמצע שיעור:</strong> הקניית תוכן אקדמי וכלים (מרצה).</li>
+                                <li><strong>סיום שיעור:</strong> 3 צוותים נוספים מציגים.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4 hover-card transition-all text-right">
+                            <h4 class="font-bold text-indigo-800 border-b pb-2 italic text-right">דרישות ההצגה:</h4>
+                            <ul class="text-[11px] text-slate-500 space-y-2 mr-4 list-disc italic leading-relaxed text-right">
+                                <li><strong>זהות החברה:</strong> שם, לוגו, סלוגן וחובות תפקידים.</li>
+                                <li><strong>הבריף והבעיה:</strong> הגדרת הלקוח והבעיה (נתוני נזק כלכלי).</li>
+                                <li><strong>כלי דיגיטלי:</strong> בחירת כלי התחלתי המדגים את הכיוון.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <!-- Syllabus Phase 2: Task A Part 2 -->
+        <section class="space-y-10">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 bg-emerald-600 text-white rounded-2xl flex items-center justify-center font-black shadow-lg shadow-emerald-100">2</div>
+                <h2 class="text-2xl font-bold text-slate-900">מטלה א' - שלב ב': הצגת פתרון עסקי (שיעורים 6-8)</h2>
+            </div>
+
+            <div class="bg-emerald-50 p-8 rounded-[2.5rem] border border-emerald-100 space-y-8 text-right">
+                <div class="flex justify-between items-center border-b border-emerald-200 pb-4">
+                    <h3 class="font-bold text-emerald-900 italic">סבב הצגות ה-MVP והוכחת הערך</h3>
+                    <div class="text-[10px] font-black text-emerald-600 uppercase italic">7 דקות לצוות | תחרות מנטימטר</div>
+                </div>
+
+                <div class="space-y-4 text-sm text-slate-700">
+                    <p class="font-medium italic leading-relaxed italic text-right">דינמיקת התחרות: 2 בריפים בשיעור (כל בריף - 2 צוותים מתחרים). בכל שלב מתבצעת למידת עמיתים והצבעה במנטימטר לחברה הזוכה.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
+                        <div class="time-slot bg-white rounded-xl border border-emerald-100 shadow-sm"><strong>30 דק' ראשונות:</strong><br>2 צוותים מתחרים</div>
+                        <div class="time-slot bg-emerald-600 text-white rounded-xl font-bold shadow-md"><strong>30 דק' אמצע:</strong><br>תוכן אקדמי וכלים</div>
+                        <div class="time-slot bg-white rounded-xl border border-emerald-100 shadow-sm"><strong>30 דק' אחרונות:</strong><br>2 צוותים מתחרים</div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6 text-right">
+                    <h4 class="font-bold text-slate-900 border-r-4 border-emerald-500 pr-3 italic underline decoration-emerald-100 text-right">מרכיבי הצגת הפתרון (7 דקות):</h4>
+                    <div class="grid md:grid-cols-3 gap-6 text-right">
+                        <div class="space-y-2">
+                            <span class="text-[10px] font-bold text-emerald-600 uppercase tracking-widest italic italic underline">הכלי הנבחר</span>
+                            <p class="text-xs text-slate-500 italic leading-relaxed">איזה כלי ומאיזו משפחה, מה היו השיקולים המקצועיים בבחירתו.</p>
+                        </div>
+                        <div class="space-y-2">
+                            <span class="text-[10px] font-bold text-emerald-600 uppercase tracking-widest italic italic underline">הדגמת MVP</span>
+                            <p class="text-xs text-slate-500 italic leading-relaxed">הדגמה חיה של מוצר עובד או מוקאפ מפורט הממחיש את הפתרון ללקוח.</p>
+                        </div>
+                        <div class="space-y-2">
+                            <span class="text-[10px] font-bold text-emerald-600 uppercase tracking-widest italic italic underline">השפעה ו-ROI</span>
+                            <p class="text-xs text-slate-500 italic leading-relaxed">למה הפתרון יעיל? כיצד הוא פותר את הבעיה וכמה כסף נחסך ללקוח.</p>
+                        </div>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-xl text-center">
+                         <p class="text-[11px] font-bold text-indigo-700 italic italic">משוב עמיתים: כל חברה ממשבת 2 חברות אחרות במערכת המודל.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <!-- Syllabus Phase 3: Task B -->
+        <section class="space-y-12 text-right">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 bg-amber-500 text-white rounded-2xl flex items-center justify-center font-black shadow-lg shadow-amber-100">3</div>
+                <h2 class="text-2xl font-bold text-slate-900 italic">מטלה ב' - חקר LMS ואינטגרציה (שיעורים 9-12)</h2>
+            </div>
+
+            <div class="space-y-10 mr-6 text-right">
+                <!-- IMPORTANT: UNIFICATION OF TEAMS -->
+                <div class="bg-amber-100 p-8 rounded-3xl border-r-8 border-amber-500 shadow-md">
+                    <h3 class="text-xl font-black text-amber-900 mb-3 italic underline decoration-amber-300">שלב איחוד החברות (Unification)</h3>
+                    <p class="text-sm text-amber-800 leading-relaxed italic font-medium">
+                        <strong>שינוי במבנה הצוות:</strong> שתי החברות שהתחרו על אותו הבריף (מאותו לקוח) <strong>מתאחדות לצוות אחד גדול</strong>. הצוות המאוחד יוצא לחקר מערכת LMS בהקשר לבריף המשותף שעמו עבדו לאורך הסמסטר.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8 text-right">
+                    <div class="bg-white p-8 rounded-[2.5rem] border border-slate-200 shadow-sm space-y-6 hover-card transition-all">
+                        <h4 class="font-bold text-amber-800 italic underline decoration-amber-200 italic italic">חלק 1: חקר עומק ואינטגרציה</h4>
+                        <div class="space-y-4 text-xs text-slate-500 leading-relaxed italic italic">
+                            <p><strong>חקירה פונקציונלית ועסקית (15 סעיפים):</strong> ניתוח UI/UX, יכולות פדגוגיות, נגישות (WCAG), אבטחה, ומודלים עסקיים של המערכת.</p>
+                            <p><strong>הטמעה חיה:</strong> העלאת הפתרונות ממטלה א' לתוך ה-LMS, יצירת קורס מותאם והצגת דשבורד לזיהוי משתמשים "בסיכון".</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-8 rounded-[2.5rem] border border-slate-200 shadow-sm space-y-6 hover-card transition-all">
+                        <h4 class="font-bold text-amber-800 italic underline decoration-amber-200 italic italic text-right">חלק 2: נושא ייעודי להעמקה</h4>
+                        <p class="text-xs text-slate-500 italic leading-relaxed italic italic text-right">בחירת ציר העמקה מקצועי אחד מתוך הרשימה (Compliance, גיימיפיקציה, למידה חברתית, דשבורדים מתקדמים או מסלולי למידה).</p>
+                        <div class="flex gap-2 justify-center italic font-bold text-amber-600 text-[10px] mt-4">
+                            <span>20 דקות הצגה סופית לצוות המאוחד</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-amber-50 p-8 rounded-[2.5rem] border border-amber-100 text-center">
+                    <h3 class="text-lg font-bold text-amber-900 mb-6 italic italic italic">מבנה שיעורים 10-12 (שעה וחצי)</h3>
+                    <div class="flex flex-col md:flex-row gap-4 h-full">
+                        <div class="time-slot bg-amber-500 text-white font-bold shadow-md">פתיחה: הצגת צוות (25 דק')</div>
+                        <div class="time-slot bg-slate-200 text-slate-600 font-bold">אמצע: תוכן מרצה (40 דק')</div>
+                        <div class="time-slot bg-amber-500 text-white font-bold shadow-md">סיום: הצגת צוות (25 דק')</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <!-- The Student Journey Roadmap -->
+        <section class="space-y-16 pb-20 overflow-hidden text-right">
+            <h2 class="text-3xl font-black text-slate-800 text-center italic">מפת הדרכים: מסלול הסטודנט</h2>
+            <div class="relative flex flex-col md:flex-row justify-between items-center mt-12 max-w-5xl mx-auto px-4">
+                
+                <!-- Station 1 -->
+                <div class="journey-station z-10 group">
+                    <div class="station-icon w-16 h-16 bg-white border-4 border-indigo-600 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg relative">
+                        <span class="text-indigo-600 font-black italic">1</span>
+                    </div>
+                    <h4 class="font-bold text-slate-800 italic transition-colors group-hover:text-indigo-600 italic">הקמת חברה</h4>
+                    <p class="text-[10px] text-slate-500 uppercase font-bold italic tracking-tighter italic">שיעורים 2-3</p>
+                </div>
+
+                <!-- Station 2 -->
+                <div class="journey-station z-10 group">
+                    <div class="station-icon w-16 h-16 bg-white border-4 border-indigo-600 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg relative">
+                        <span class="text-indigo-600 font-black italic italic">2</span>
+                    </div>
+                    <h4 class="font-bold text-slate-800 italic transition-colors group-hover:text-indigo-600 italic italic text-center">פיץ' זהות</h4>
+                    <p class="text-[10px] text-slate-500 uppercase font-bold italic tracking-tighter italic italic text-center">שיעורים 4-5</p>
+                </div>
+
+                <!-- Station 3 -->
+                <div class="journey-station z-10 group">
+                    <div class="station-icon w-16 h-16 bg-white border-4 border-emerald-500 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg relative text-center">
+                        <span class="text-emerald-500 font-black italic italic text-center">3</span>
+                    </div>
+                    <h4 class="font-bold text-slate-800 italic transition-colors group-hover:text-emerald-600 italic italic text-center">הצגת MVP</h4>
+                    <p class="text-[10px] text-slate-500 uppercase font-bold italic tracking-tighter italic italic text-center">שיעורים 6-8</p>
+                </div>
+
+                <!-- Station 4 -->
+                <div class="journey-station z-10 group text-center">
+                    <div class="station-icon w-16 h-16 bg-white border-4 border-amber-500 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg relative pulse-soft">
+                        <span class="text-amber-500 font-black italic underline italic text-center">4</span>
+                    </div>
+                    <h4 class="font-bold text-slate-800 italic underline transition-colors group-hover:text-amber-600 italic italic text-center">איחוד וחקר</h4>
+                    <p class="text-[10px] text-slate-500 uppercase font-bold italic tracking-tighter italic italic text-center">שיעורים 9-11</p>
+                </div>
+
+                <!-- Station 5 -->
+                <div class="journey-station z-10 group text-center">
+                    <div class="station-icon w-16 h-16 bg-slate-900 border-4 border-slate-900 rounded-full flex items-center justify-center mx-auto mb-4 shadow-xl text-white relative">
+                        <span class="font-black italic italic text-center">✓</span>
+                    </div>
+                    <h4 class="font-bold text-slate-900 italic transition-transform group-hover:scale-110 italic italic text-center">סיום מוצלח</h4>
+                    <p class="text-[10px] text-slate-500 uppercase font-bold italic tracking-tighter italic italic text-center italic">שיעור 12</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Final Footer -->
+        <footer class="mt-20 pt-8 border-t border-slate-100 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-[10px] text-slate-400 font-medium italic italic italic">
+                מתווה קורס טכנולוגיות עכשוויות | מחזור 2024
+            </div>
+            <div class="flex gap-4">
+                <span class="text-[10px] text-indigo-700 font-black border border-indigo-100 bg-indigo-50 px-4 py-1 rounded-full italic italic">מטלה א' (1-8)</span>
+                <span class="text-[10px] text-amber-700 font-black border border-amber-100 bg-amber-50 px-4 py-1 rounded-full italic italic">מטלה ב' (9-12)</span>
+            </div>
+        </footer>
+    </div>
+
+</body>
+</html>
